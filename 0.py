@@ -1,67 +1,4 @@
-import json
-import os
-import shutil
-import uuid
-from datetime import date, timedelta
-import streamlit as st
 
-# -------------------------
-# 1. 페이지 및 경로 설정
-# -------------------------
-st.set_page_config(
-    page_title="TEAM BOARD | 스마트 팀플 워크스페이스",
-    page_icon="🎓",
-    layout="wide",
-    initial_sidebar_state="expanded"
-)
-
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_FILE = os.path.join(BASE_DIR, "team_data.json")
-UPLOAD_ROOT = os.path.join(BASE_DIR, "uploads")
-os.makedirs(UPLOAD_ROOT, exist_ok=True)
-
-# -------------------------
-# 2. 고대비·프로페셔널 칠판 & 크림-옐로우 UI 스타일
-# -------------------------
-st.markdown("""
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Pretendard:wght@400;500;600;700;800&display=swap');
-
-html, body, [class*="css"] {
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-    color: #141815;
-}
-
-/* 전체 배경: 따뜻한 노란 크림 + 미세 모눈/도트 텍스처 */
-.stApp {
-    background-color: #F7E8A4;
-    background-image: radial-gradient(#DFC76B 1px, transparent 1px);
-    background-size: 20px 20px;
-}
-
-/* 사이드바 스타일 */
-[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #FFFDF5 0%, #FBF0C4 100%);
-    border-right: 2px solid #D9BC62;
-}
-
-[data-testid="stSidebar"] * {
-    color: #1A1F1C !important;
-}
-
-/* 최상단 브랜드 히어로 카드 */
-.studio-hero {
-    background: linear-gradient(135deg, #133429 0%, #1D4D3D 65%, #27634F 100%);
-    border: 3px solid #8D6738;
-    border-radius: 20px;
-    padding: 24px 30px;
-    box-shadow: 0 12px 28px rgba(19, 52, 41, 0.22);
-    margin-bottom: 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
 }
 
 .studio-hero-title {
@@ -94,3 +31,131 @@ html, body, [class*="css"] {
     background: #FFFDF7;
     border: 2px solid #DEC068;
     border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: 0 6px 16px rgba(95, 72, 18, 0.08);
+    transition: transform 0.15s ease;
+}
+
+.kpi-box:hover {
+    transform: translateY(-2px);
+}
+
+.kpi-top {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #6E5924;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.kpi-num {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #123127;
+    margin: 4px 0;
+    line-height: 1.15;
+}
+
+.kpi-desc {
+    font-size: 0.82rem;
+    color: #4A4435;
+    font-weight: 500;
+}
+
+/* 실선으로 구분된 모든 섹션 카드: 칠판과 같은 초록색 */
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.cream-marker),
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) {
+    background: radial-gradient(circle at 20% 20%, #1E4D3D 0%, #123127 80%) !important;
+    border: 2px solid #DEC068 !important;
+    border-radius: 18px !important;
+    padding: 18px 22px !important;
+    box-shadow: 0 6px 18px rgba(18, 49, 39, 0.20) !important;
+    margin-bottom: 16px !important;
+}
+
+/* 초록색 섹션 안의 글자색만 연초록으로 변경
+   기존 폰트 종류·크기·굵기 설정은 그대로 유지 */
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.cream-marker) label,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.cream-marker) p,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.cream-marker) .sec-title,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.cream-marker) [data-testid="stMarkdownContainer"],
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) label,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) p,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) span,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) small,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) [data-testid="stMarkdownContainer"] {
+    color: #A8D5B5 !important;
+}
+
+/* 칠판 타이틀 & 서브라벨: 기존 글씨체와 크기 유지 */
+.chalk-heading {
+    font-family: 'Gaegu', cursive;
+    font-size: 2.05rem;
+    font-weight: 700;
+    color: #A8D5B5 !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+    border-bottom: 2px dashed rgba(255, 224, 102, 0.5);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+}
+
+.chalk-field-title {
+    font-family: 'Gaegu', cursive;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #A8D5B5 !important;
+    margin-bottom: 6px;
+    letter-spacing: 0.01em;
+}
+
+/* 초록색 영역 안의 입력칸은 사진처럼 흰색 유지 */
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.cream-marker) textarea,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.cream-marker) input[type="text"],
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) textarea,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) input[type="text"],
+[data-testid="stSidebar"] input[type="text"] {
+    background-color: #FFFFFF !important;
+    color: #141815 !important;
+    -webkit-text-fill-color: #141815 !important;
+    border: 1.5px solid #CFAF56 !important;
+    border-radius: 10px !important;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.cream-marker) textarea::placeholder,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.cream-marker) input::placeholder,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) textarea::placeholder,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) input::placeholder {
+    color: #777777 !important;
+    -webkit-text-fill-color: #777777 !important;
+}
+
+/* 칠판 하단 분필 & 지우개 트레이 장식 */
+.chalk-tray {
+    margin-top: 14px;
+    padding-top: 8px;
+    border-top: 4px solid #75522A;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+.chalk-stick-w {
+    width: 34px;
+    height: 7px;
+    background: #FFFFFF;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+
+.chalk-stick-y {
+    width: 28px;
+    height: 7px;
+    background: #FDE047;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+
+.chalk-eraser {
+    width: 46px;
+    height: 14px;
