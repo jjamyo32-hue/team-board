@@ -141,64 +141,103 @@ div[data-testid="stVerticalBlockBorderWrapper"]:has(.cream-marker) span {
     color: #141815 !important;
 }
 
-/* 진짜 학교 칠판 컨테이너 (st.container(border=True) 타겟) */
-div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) {
-    background: radial-gradient(circle at 20% 20%, #1E4D3D 0%, #123127 80%) !important;
-    border: 8px solid #8B6334 !important;
+/* 모든 칠판을 동일한 짙은 초록색으로 통일 */
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker),
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.meeting-chalk-marker) {
+    background:
+        radial-gradient(ellipse at 18% 15%, rgba(255,255,255,0.04), transparent 45%),
+        radial-gradient(ellipse at 80% 85%, rgba(0,0,0,0.12), transparent 55%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 2px, transparent 2px, transparent 5px),
+        linear-gradient(135deg, #245442 0%, #1B4335 45%, #15382B 100%) !important;
+    border: 10px solid #8B6334 !important;
     outline: 2px solid #53391B !important;
-    border-radius: 18px !important;
+    border-radius: 12px !important;
     padding: 22px 24px 26px 24px !important;
-    box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.35), 0 12px 26px rgba(18, 49, 39, 0.28) !important;
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.30), inset 0 0 6px rgba(255,255,255,0.08), 0 12px 26px rgba(18,49,39,0.28) !important;
     margin-bottom: 18px !important;
     position: relative;
 }
 
-/* 칠판 내부 텍스트는 모두 선명한 고대비 화이트/골드 */
+/* 칠판 안의 기본 글씨는 흰색 */
 div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) label,
 div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) p,
 div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) span,
-div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) small {
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) small,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.meeting-chalk-marker) label,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.meeting-chalk-marker) p,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.meeting-chalk-marker) span,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.meeting-chalk-marker) small {
     color: #FFFFFF !important;
     font-weight: 600 !important;
 }
 
-/* 칠판 타이틀 & 서브라벨 */
-.chalk-heading {
+/* 칠판 제목 */
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) .chalk-heading,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.meeting-chalk-marker) .chalk-heading {
     font-family: 'Gaegu', cursive;
     font-size: 2.05rem;
     font-weight: 700;
     color: #FFE066 !important;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
-    border-bottom: 2px dashed rgba(255, 224, 102, 0.5);
+    text-shadow: 0 2px 5px rgba(0,0,0,0.45);
+    border-bottom: 2px dashed rgba(255,224,102,0.5);
     padding-bottom: 8px;
     margin-bottom: 14px;
 }
 
-.chalk-field-title {
+/* 칠판 입력 항목 제목 */
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) .chalk-field-title,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.meeting-chalk-marker) .chalk-field-title {
     font-family: 'Gaegu', cursive;
     font-size: 1.45rem;
     font-weight: 700;
     color: #FFF3B0 !important;
     margin-bottom: 6px;
-    letter-spacing: 0.01em;
 }
 
-/* 칠판 내부 입력창: 짙은 칠판색 배경 + 선명한 흰 글씨 */
+/* 칠판 내부 입력창 */
 div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) textarea,
-div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) input[type="text"] {
-    background-color: #0B211A !important;
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) input[type="text"],
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.meeting-chalk-marker) textarea,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.meeting-chalk-marker) input[type="text"] {
+    background-color: rgba(8,28,21,0.85) !important;
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
-    border: 1.5px solid #FACC15 !important;
-    border-radius: 10px !important;
+    border: 1px solid rgba(255,255,255,0.35) !important;
+    border-radius: 6px !important;
     font-size: 0.98rem !important;
     line-height: 1.6 !important;
+    box-shadow: inset 0 3px 12px rgba(0,0,0,0.20) !important;
 }
 
 div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) textarea::placeholder,
-div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) input::placeholder {
-    color: rgba(255, 255, 255, 0.6) !important;
-    -webkit-text-fill-color: rgba(255, 255, 255, 0.6) !important;
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) input::placeholder,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.meeting-chalk-marker) textarea::placeholder,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.meeting-chalk-marker) input::placeholder {
+    color: rgba(255,255,255,0.65) !important;
+    -webkit-text-fill-color: rgba(255,255,255,0.65) !important;
+}
+
+/* 칠판 하단 트레이 */
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) .chalk-tray,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.meeting-chalk-marker) .chalk-tray {
+    margin-top: 14px;
+    padding-top: 8px;
+    border-top: 4px solid #75522A;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+/* 두 칠판 내부 버튼은 골드 포인트 */
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) .stButton > button,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) .stFormSubmitButton > button,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.meeting-chalk-marker) .stButton > button,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.meeting-chalk-marker) .stFormSubmitButton > button {
+    background: linear-gradient(180deg, #FACC15 0%, #EAB308 100%) !important;
+    color: #141815 !important;
+    border: none !important;
+    font-weight: 800 !important;
 }
 
 /* 밝은 카드/사이드바 입력창: 흰 배경 + 진한 검정 글씨 */
@@ -329,6 +368,7 @@ div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) .stFormSubmit
     font-size: 0.85rem;
     font-weight: 700;
 }
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -517,7 +557,7 @@ tab_board, tab_work, tab_files = st.tabs([
 # === TAB 1: 회의 칠판 & 메모 ===
 with tab_board:
     with st.container(border=True):
-        st.markdown('<span class="chalk-marker"></span><div class="chalk-heading">📌 오늘의 회의 칠판</div>', unsafe_allow_html=True)
+        st.markdown('<span class="meeting-chalk-marker"></span><div class="chalk-heading">📌 오늘의 회의 칠판</div>', unsafe_allow_html=True)
         b1, b2 = st.columns(2)
         with b1:
             st.markdown('<div class="chalk-field-title">🟡 핵심 안건</div>', unsafe_allow_html=True)
