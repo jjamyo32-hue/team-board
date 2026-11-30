@@ -128,7 +128,7 @@ html, body, [class*="css"] {
 /* 실선으로 구분된 모든 섹션 카드: 칠판과 같은 초록색 */
 div[data-testid="stVerticalBlockBorderWrapper"]:has(.cream-marker),
 div[data-testid="stVerticalBlockBorderWrapper"]:has(.chalk-marker) {
-    background: radial-gradient(circle at 20% 20%, #1E4D3D 0%, #123127 80%) !important;
+    background: radial-gradient(circle at 20% 20%, #1E4D3D 20%, #123127 80%) !important;
     border: 2px solid #DEC068 !important;
     border-radius: 18px !important;
     padding: 18px 22px !important;
